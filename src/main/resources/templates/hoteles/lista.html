@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Lista de Hoteles</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Hoteles</h1>
+        <div>
+            <span sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+        </div>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <a href="/hoteles/nuevo" class="btn btn-success mb-3">Nuevo Hotel</a>
+    </div>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Ciudad</th>
+            <th>Estrellas</th>
+            <th>Precio/Noche</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="hotel : ${hoteles}">
+            <td th:text="${hotel.nombre}"></td>
+            <td th:text="${hotel.ciudad}"></td>
+            <td th:text="${hotel.estrellas}"></td>
+            <td th:text="${hotel.precioNoche}"></td>
+            <td>
+                <a th:href="@{/hoteles/{id}(id=${hotel.id})}" class="btn btn-info btn-sm">Ver</a>
+                <div sec:authorize="hasRole('ADMIN')" class="d-inline">
+                    <a th:href="@{/hoteles/editar/{id}(id=${hotel.id})}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/hoteles/eliminar/{id}(id=${hotel.id})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro?')">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
