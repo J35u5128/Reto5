@@ -20,14 +20,14 @@ public class MongoConfig {
     /**
      * La URI de conexión a MongoDB, inyectada desde `application.properties`.
      */
-    @Value("${spring.mongodb.uri}")
+    @Value("${spring.data.mongodb.uri}")
     private String mongoUri;
 
     /**
      * El nombre de la base de datos, inyectado desde `application.properties`.
      * Se utiliza como fallback si la URI no especifica una base de datos.
      */
-    @Value("${spring.mongodb.database}")
+    @Value("${spring.data.mongodb.database}")
     private String mongoDatabase;
 
     /**
@@ -35,7 +35,7 @@ public class MongoConfig {
      * Este método configura el cliente de MongoDB para:
      * 1. Usar la URI de conexión proporcionada.
      * 2. Habilitar SSL y permitir nombres de host no válidos para evitar errores de handshake con Atlas.
-     * 3. Asegurar que se utilice el nombre de la base de datos correcto, ya sea desde la URI o desde la propiedad `spring.mongodb.database`.
+     * 3. Asegurar que se utilice el nombre de la base de datos correcto, ya sea desde la URI o desde la propiedad `spring.data.mongodb.database`.
      *
      * @return una instancia configurada de {@link MongoTemplate}.
      */
